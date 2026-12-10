@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 datasets = ["datasets"]
 official-autoround = ["auto-round"]
+qqq = ["accelerate", "transformers>=5.19,<6"]
 
 
 [project.scripts]
@@ -26,6 +27,7 @@ flagos-compressor = "flagos_compressor.cli.main:main"
 
 [project.entry-points."vllm.general_plugins"]
 flagos_source_formats = "flagos_compressor.integrations.vllm:register"
+flagos_w4a8_hf = "flagos_compressor.experimental.hf_runtime:register"
 
 [tool.setuptools.packages.find]
 where = ["src"]
